@@ -609,7 +609,7 @@ function buyClk(i) {
 
 function ssCost(i) { return Math.floor(SUPPORT[i].base * SUPPORT[i].gr ** S.ss[i] * shipInflation()); }
 function buySS(i) {
-  if (S.ss[i] >= 1) return;
+  if (i >= 1 + S.shipped || S.ss[i] >= 1) return;
   const c = ssCost(i);
   if (S.loc < c) return;
   S.loc -= c;
